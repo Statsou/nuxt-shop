@@ -1,0 +1,137 @@
+[
+  {
+    "id": 1,
+    "title": "Chinese Cabbage",
+    "price": 3.49,
+    "rating": 4.72,
+    "stock": 24,
+    "discount": 0,
+    "image": "/images/products-source/product-01.png"
+  },
+  {
+    "id": 2,
+    "title": "Ladies Finger",
+    "price": 4.29,
+    "rating": 4.38,
+    "stock": 17,
+    "discount": 10,
+    "image": "/images/products-source/product-02.png"
+  },
+  {
+    "id": 3,
+    "title": "Red Capsicum",
+    "price": 5.49,
+    "rating": 4.61,
+    "stock": 12,
+    "discount": 15,
+    "image": "/images/products-source/product-03.png"
+  },
+  {
+    "id": 4,
+    "title": "Red Chili",
+    "price": 3.99,
+    "rating": 4.27,
+    "stock": 31,
+    "discount": 0,
+    "image": "/images/products-source/product-04.png"
+  },
+  {
+    "id": 5,
+    "title": "Red Tomato",
+    "price": 3.79,
+    "rating": 4.84,
+    "stock": 42,
+    "discount": 60,
+    "image": "/images/products-source/product-05.png"
+  },
+  {
+    "id": 6,
+    "title": "Fresh Mango",
+    "price": 4.99,
+    "rating": 4.56,
+    "stock": 19,
+    "discount": 20,
+    "image": "/images/products-source/product-06.png"
+  },
+  {
+    "id": 7,
+    "title": "Sweet Corn",
+    "price": 2.99,
+    "rating": 4.43,
+    "stock": 28,
+    "discount": 0,
+    "image": "/images/products-source/product-07.png"
+  },
+  {
+    "id": 8,
+    "title": "Eggplant",
+    "price": 3.69,
+    "rating": 4.18,
+    "stock": 15,
+    "discount": 10,
+    "image": "/images/products-source/product-08.png"
+  },
+  {
+    "id": 9,
+    "title": "Fresh Cauliflower",
+    "price": 4.59,
+    "rating": 4.76,
+    "stock": 21,
+    "discount": 0,
+    "image": "/images/products-source/product-09.png"
+  },
+  {
+    "id": 10,
+    "title": "Green Apple",
+    "price": 4.49,
+    "rating": 4.91,
+    "stock": 36,
+    "discount": 15,
+    "image": "/images/products-source/product-10.png"
+  },
+  {
+    "id": 11,
+    "title": "Green Capsicum",
+    "price": 4.79,
+    "rating": 4.35,
+    "stock": 14,
+    "discount": 0,
+    "image": "/images/products-source/product-11.png"
+  },
+  {
+    "id": 12,
+    "title": "Green Chili",
+    "price": 3.29,
+    "rating": 4.67,
+    "stock": 26,
+    "discount": 15,
+    "image": "/images/products-source/product-12.png"
+  },
+  {
+    "id": 13,
+    "title": "Green Cucumber",
+    "price": 2.89,
+    "rating": 4.52,
+    "stock": 33,
+    "discount": 0,
+    "image": "/images/products-source/product-13.png"
+  },
+  {
+    "id": 14,
+    "title": "Green Lettuce",
+    "price": 3.19,
+    "rating": 4.29,
+    "stock": 18,
+    "discount": 10,
+    "image": "/images/products-source/product-14.png"
+  },
+  {
+    "id": 15,
+    "title": "Big Potatoes",
+    "price": 3.99,
+    "rating": 4.63,
+    "stock": 47,
+    "discount": 0,
+    "image": "/images/products-source/product-15.png"
+  }
+]

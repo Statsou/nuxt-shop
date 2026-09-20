@@ -1,0 +1,23 @@
+html,
+body,
+#__nuxt {
+  min-height: 100%;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  // min-height: 100vh;
+}
+
+#__nuxt {
+  & > div {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+main {
+  flex: 1;
+}

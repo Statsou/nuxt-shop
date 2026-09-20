@@ -1,0 +1,95 @@
+@mixin vp-1199 {
+  @media (max-width: (1200px - 1px)) {
+    @content;
+  }
+}
+
+@mixin vp-767 {
+  @media (max-width: (768px - 1px)) {
+    @content;
+  }
+}
+
+@mixin hover-focus {
+  @media (hover: hover) {
+    &:hover:not(:focus-visible) {
+      &:not(:active) {
+        @content;
+      }
+    }
+  }
+
+  &:focus-visible {
+    &:not(:active) {
+      @content;
+    }
+  }
+}
+
+@mixin hover-focus-button {
+  @media (hover: hover) {
+    &:hover:not(:focus-visible) {
+      &:not(:disabled) {
+        &:not(:active) {
+          @content;
+        }
+      }
+    }
+  }
+
+  &:focus-visible {
+    &:not(:disabled) {
+      &:not(:active) {
+        @content;
+      }
+    }
+  }
+}
+
+// @mixin scrollbar {
+//   &::-webkit-scrollbar {
+//     width: 10px;
+//   }
+
+//   &::-webkit-scrollbar-track,
+//   &::-webkit-scrollbar-thumb {
+//     background-color: transparent;
+//     border-radius: 10px;
+//   }
+
+//   @supports (-moz-appearance: none) {
+//     scrollbar-width: thin;
+//     scrollbar-color: transparent transparent;
+//   }
+
+//   &:hover {
+//     &::-webkit-scrollbar-track {
+//       background-color: $color-bahia-transparent;
+//     }
+
+//     &::-webkit-scrollbar-thumb {
+//       background-color: $color-lavender-grey;
+//     }
+
+//     @supports (-moz-appearance: none) {
+//       scrollbar-color: $color-lavender-grey $color-bahia-transparent;
+//     }
+//   }
+// }
+
+// @mixin visually-hidden-scrollbar {
+//   &::-webkit-scrollbar {
+//     display: none;
+//   }
+
+//   @supports (-moz-appearance: none) {
+//     scrollbar-width: none;
+//     -ms-overflow-style: none;
+//   }
+// }
+
+// @mixin define-theme-vars($map) {
+//   @each $key, $value in $map {
+//     --#{$key}: #{$value};
+//   }
+// }

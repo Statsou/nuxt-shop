@@ -1,1 +1,3 @@
-@use "./global.scss";
+@use './global/mixins.scss';
+@use './global/normalize.scss';
+@use './global/utils.scss';

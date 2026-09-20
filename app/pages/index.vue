@@ -1,50 +1,38 @@
 <template>
-  <section>
-    <h2>Home Pages</h2>
-    <ul>
-      <li>
-        <NuxtLink to="/about">
-          О нас
-        </NuxtLink>
-      </li>
-      <li>
-        <NuxtLink to="/other">
-          Другой layout
-        </NuxtLink>
-      </li>
-      <li>
-        <NuxtLink to="/fetch-counter">
-          Тест Фетча
-        </NuxtLink>
-      </li>
-    </ul>
+  <section class="catalog">
+    <h1 class="visually-hidden">Catalog</h1>
+    <Filters class="catalog__filter" />
 
-    <ul>
-      <li v-for="postId in postIds" :key="postId">
-        <NuxtLink :to="`/posts/${postId}`">
-          link post {{ postId }}
-        </NuxtLink>
-      </li>
-    </ul>
+    <div class="catalog__list">
+      <Products />
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-const postIds = ['1', '2']
-
 useHead({
-  title: 'Главная',
+  title: 'Каталог товаров',
   meta: [
     {
-      name: 'home',
-      content: 'Инфо',
-    }
-  ]
+      name: 'description',
+      content: 'Каталог товаров нашего магазина',
+    },
+  ],
 })
 </script>
 
 <style lang="scss" scoped>
-h2 {
-  color: $primary;
+.catalog {
+  display: flex;
+  max-width: 68.8vw;
+  padding: 32px;
+  margin: 0 auto;
+
+  gap: 25px;
+}
+
+.catalog__filter {
+  // Временно
+  max-width: 16.2vw;
 }
 </style>

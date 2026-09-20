@@ -5,7 +5,8 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
 
   devServer: {
-    port: 8083
+    port: 8083,
+    host: '127.0.0.1'
   },
 
   modules: [
@@ -19,11 +20,23 @@ export default defineNuxtConfig({
     '@pinia/nuxt'
   ],
 
+  icon: {
+    customCollections: [
+      {
+        prefix: 'custom',
+        dir: './app/assets/icons',
+      },
+    ],
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: '@use "~/assets/scss/_colors.scss" as *;',
+          additionalData: `
+            @use "~/assets/scss/global/_colors.scss" as *;
+            @use "~/assets/scss/global/_mixins.scss" as *;
+          `,
         },
       },
     },
@@ -40,8 +53,19 @@ export default defineNuxtConfig({
       mode: 'out-in'
     },
     layoutTransition: {
-    name: 'layout',
-    mode: 'out-in'
-  }
-  }
+      name: 'layout',
+      mode: 'out-in'
+    }
+  },
+
+  fonts: {
+    families: [
+      {
+        name: 'Poppins',
+        provider: 'fontsource',
+        // 700 под вопросом
+        weights: [400, 500, 600],
+      },
+    ],
+  },
 })
