@@ -88,6 +88,7 @@ const navigation = [
 .header {
   display: flex;
   flex-direction: column;
+  width: 100vw;
 }
 
 .header__wrapper {

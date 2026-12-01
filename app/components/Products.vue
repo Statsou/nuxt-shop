@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-const {data: products} = await useFetch('/api/products/products')
+  const {data: products} = await useFetch('/api/products/products')
 </script>
 
 <style lang="scss" scoped>
@@ -23,12 +23,15 @@ const {data: products} = await useFetch('/api/products/products')
 }
 
 .products__list {
-  display: flex;
-  justify-content: center;
-  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  // display: flex;
+  // justify-content: center;
+  padding: 0;
+  // padding: 12px 0;
   margin: 0;
 
-  gap: 10px;
+  gap: 15px;
   flex-wrap: wrap;
   list-style-type: none;
 }

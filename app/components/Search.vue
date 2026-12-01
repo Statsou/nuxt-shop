@@ -7,14 +7,14 @@
         mode="svg"
       />
       <input
-        class="header__search-input"
+        class="search-input"
         type="text"
         name="search"
         :placeholder="placeholder"
       />
     </label>
     <button
-      class="header__search-submit"
+      class="search-submit button-primary"
       type="submit"
       @click.prevent="search"
     >
@@ -52,7 +52,7 @@
   stroke: $color-eerie-black;
 }
 
-.header__search-input {
+.search-input {
   min-width: 20.8vw;
   padding: 12px 16px 12px 43px;
 
@@ -66,22 +66,8 @@
   }
 }
 
-.header__search-submit {
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  line-height: 14px;
-  color: $color-default-white;
-
+.search-submit {
   padding: 14px 24px;
-
-  background-color: $color-bubble-green;
-  border: none;
   border-radius: 0 5px 5px 0;
-  user-select: none;
-
-  &:not(:disabled) {
-    cursor: pointer;
-  }
 }
 </style>

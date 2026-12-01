@@ -1,3 +1,7 @@
+@use './colors' as *;
+@use './mixins' as *;
+@use 'sass:color';
+
 .visually-hidden {
   position: absolute;
 
@@ -9,4 +13,43 @@
   border: 0;
   clip: rect(0 0 0 0);
   overflow: hidden;
+}
+
+.button-primary {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 14px;
+  color: $color-default-white;
+
+  background-color: $color-bubble-green;
+  border: none;
+  transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  user-select: none;
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @include hover-focus-button {
+    background-color: color.adjust(
+      $color-bubble-green,
+      $lightness: -7%
+    );
+  }
+
+  &:active:not(:disabled) {
+    background-color: color.adjust(
+      $color-bubble-green,
+      $lightness: -12%
+    );
+    // transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
 }

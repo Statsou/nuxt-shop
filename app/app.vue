@@ -2,6 +2,8 @@
   <NuxtLayout>
     <NuxtPage />
   </NuxtLayout>
+
+  <Modal />
 </template>
 
 <script setup lang="ts">

@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="10"
+  viewBox="0 0 13 10"
+  fill="none"
+>
+  <path
+    stroke="black"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    d="M11.667 1 4.333 8.333 1 5"
+  />
+</svg>

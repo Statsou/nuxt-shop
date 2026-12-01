@@ -1,7 +1,31 @@
+
 [
   {
     "id": 1,
+    "sku": "251594",
     "title": "Chinese Cabbage",
+    "brandId": 1,
+    "description": "Chinese cabbage has tender, crisp leaves with a mild and refreshing taste. It is suitable for fresh salads, stir-fries and soups.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.49,
     "rating": 4.72,
     "stock": 24,
@@ -10,7 +34,30 @@
   },
   {
     "id": 2,
+    "sku": "251595",
     "title": "Ladies Finger",
+    "brandId": 1,
+    "description": "Ladies Finger, also known as okra, is a green vegetable with a mild and delicate flavour. It works well in curries, soups and roasted vegetable dishes.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "High-Fiber"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 4.29,
     "rating": 4.38,
     "stock": 17,
@@ -19,7 +66,30 @@
   },
   {
     "id": 3,
+    "sku": "251596",
     "title": "Red Capsicum",
+    "brandId": 1,
+    "description": "Red capsicum has a sweet flavour and a crisp, juicy texture. It is a versatile ingredient for salads, stir-fries and grilled dishes.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 5.49,
     "rating": 4.61,
     "stock": 12,
@@ -28,7 +98,30 @@
   },
   {
     "id": 4,
+    "sku": "251597",
     "title": "Red Chili",
+    "brandId": 1,
+    "description": "Red chili adds a distinctive spicy kick to a wide variety of dishes. It can be used fresh in sauces, marinades and everyday cooking.",
+    "category": "Vegetables",
+    "tags": ["Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.99,
     "rating": 4.27,
     "stock": 31,
@@ -37,7 +130,30 @@
   },
   {
     "id": 5,
+    "sku": "251598",
     "title": "Red Tomato",
+    "brandId": 1,
+    "description": "Red tomatoes have a juicy texture and a balanced sweet and tangy flavour. They are ideal for salads, sauces, sandwiches and many other dishes.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.79,
     "rating": 4.84,
     "stock": 42,
@@ -46,7 +162,30 @@
   },
   {
     "id": 6,
+    "sku": "251599",
     "title": "Fresh Mango",
+    "brandId": 1,
+    "description": "Fresh mango is known for its sweet, tropical flavour and soft, juicy flesh. Enjoy it on its own, in smoothies, fruit salads or desserts.",
+    "category": "Fruits",
+    "tags": ["Healthy", "Vegetarian", "Vegan"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 4.99,
     "rating": 4.56,
     "stock": 19,
@@ -55,7 +194,30 @@
   },
   {
     "id": 7,
+    "sku": "251600",
     "title": "Sweet Corn",
+    "brandId": 1,
+    "description": "Sweet corn has naturally sweet kernels and a pleasant, slightly crunchy texture. It can be boiled, grilled or added to salads, soups and other meals.",
+    "category": "Vegetables",
+    "tags": ["Vegetarian", "Vegan", "Gluten-Free"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 2.99,
     "rating": 4.43,
     "stock": 28,
@@ -64,7 +226,30 @@
   },
   {
     "id": 8,
+    "sku": "251601",
     "title": "Eggplant",
+    "brandId": 1,
+    "description": "Eggplant has a tender texture and a mild, earthy flavour when cooked. It is a popular ingredient in roasted dishes, curries and vegetable stews.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.69,
     "rating": 4.18,
     "stock": 15,
@@ -73,7 +258,30 @@
   },
   {
     "id": 9,
+    "sku": "251602",
     "title": "Fresh Cauliflower",
+    "brandId": 1,
+    "description": "Fresh cauliflower has compact florets and a mild, delicate flavour. It is suitable for roasting, steaming, soups and a variety of vegetable dishes.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Carb"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 4.59,
     "rating": 4.76,
     "stock": 21,
@@ -82,7 +290,30 @@
   },
   {
     "id": 10,
+    "sku": "251603",
     "title": "Green Apple",
+    "brandId": 1,
+    "description": "Green apples have a crisp texture and a refreshing sweet-and-tart taste. They are great for snacking, fruit salads and homemade desserts.",
+    "category": "Fruits",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 4.49,
     "rating": 4.91,
     "stock": 36,
@@ -91,7 +322,30 @@
   },
   {
     "id": 11,
+    "sku": "251604",
     "title": "Green Capsicum",
+    "brandId": 1,
+    "description": "Green capsicum has a crisp texture and a mildly bitter, refreshing flavour. It is a versatile choice for salads, stir-fries and grilled meals.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 4.79,
     "rating": 4.35,
     "stock": 14,
@@ -100,7 +354,30 @@
   },
   {
     "id": 12,
+    "sku": "251605",
     "title": "Green Chili",
+    "brandId": 1,
+    "description": "Green chili brings a fresh, sharp heat to everyday meals. It is commonly used in sauces, curries, marinades and spicy dishes.",
+    "category": "Vegetables",
+    "tags": ["Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.29,
     "rating": 4.67,
     "stock": 26,
@@ -109,7 +386,30 @@
   },
   {
     "id": 13,
+    "sku": "251606",
     "title": "Green Cucumber",
+    "brandId": 1,
+    "description": "Green cucumber has a crisp texture and a light, refreshing taste. It is perfect for fresh salads, sandwiches and light snacks.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 2.89,
     "rating": 4.52,
     "stock": 33,
@@ -118,7 +418,30 @@
   },
   {
     "id": 14,
+    "sku": "251607",
     "title": "Green Lettuce",
+    "brandId": 1,
+    "description": "Green lettuce features tender leaves and a mild, refreshing flavour. It is a classic base for salads and a great addition to sandwiches and wraps.",
+    "category": "Vegetables",
+    "tags": ["Healthy", "Vegetarian", "Vegan", "Low-Calorie"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.19,
     "rating": 4.29,
     "stock": 18,
@@ -127,7 +450,30 @@
   },
   {
     "id": 15,
+    "sku": "251608",
     "title": "Big Potatoes",
+    "brandId": 1,
+    "description": "Big potatoes are versatile root vegetables with a mild, earthy flavour. They are suitable for baking, roasting, frying and preparing hearty meals.",
+    "category": "Vegetables",
+    "tags": ["Vegetarian", "Vegan", "Gluten-Free"],
+    "socialLinks": [
+      {
+        "platform": "facebook",
+        "url": "#"
+      },
+      {
+        "platform": "twitter",
+        "url": "#"
+      },
+      {
+        "platform": "pinterest",
+        "url": "#"
+      },
+      {
+        "platform": "instagram",
+        "url": "#"
+      }
+    ],
     "price": 3.99,
     "rating": 4.63,
     "stock": 47,

@@ -24,15 +24,14 @@ useHead({
 <style lang="scss" scoped>
 .catalog {
   display: flex;
+  justify-content: space-between;
   max-width: 68.8vw;
   padding: 32px;
   margin: 0 auto;
-
-  gap: 25px;
 }
 
 .catalog__filter {
   // Временно
-  max-width: 16.2vw;
+  min-width: 16.2vw;
 }
 </style>

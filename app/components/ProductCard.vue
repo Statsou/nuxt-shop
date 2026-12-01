@@ -5,11 +5,13 @@
       class="product-card__image-button"
       type="button"
       aria-label="Show the full description"
+      @click="openDetails(ProductDetails)"
     >
       <NuxtImg
         class="product-card__image"
         :src="product.image"
         :alt="product.title"
+        draggable="false"
         width="302"
         height="302"
         densities="1x 2x"
@@ -22,10 +24,10 @@
     <div class="product-card__description">
       <h3>{{ product.title }}</h3>
       <span>${{ product.price }}</span>
-      <div class="raiting">
-        <!-- component -->
-        * * * * *
-      </div>
+      <Stars
+        class="product-card__stars"
+        :rating="product.rating"
+      />
       <button
         class="product-card__button"
         type="button"
@@ -41,17 +43,19 @@
 </template>
 
 <script setup lang="ts">
-interface Product {
-  id: number,
-  image: string,
-  title: string,
-  price: number,
-  raiting: number,
-}
+import ProductDetails from './ProductDetails.vue';
+import type { Product } from '~/types/product.ts';
 
 defineProps<{
   product: Product
 }>()
+
+const modalStore = useModalStore()
+const { open } = modalStore
+
+function openDetails(component: Component) {
+  open(component)
+}
 </script>
 
 <style lang="scss" scoped>
@@ -86,6 +90,15 @@ defineProps<{
   }
 }
 
+.product-card__stars {
+  gap: 2px;
+
+  :deep(svg) {
+    width: 10px;
+    height: 10px;
+  }
+}
+
 .product-card__image-button {
   width: 15.7vw;
   height: 15.7vw;
@@ -93,6 +106,7 @@ defineProps<{
   margin: 0 0 1px;
   border: none;
   background-color: transparent;
+  user-select: none;
 
   &:not(:disabled) {
     cursor: pointer;
@@ -103,6 +117,10 @@ defineProps<{
   width: 100%;
   height: 100%;
   object-fit: cover;
+
+  &:focus-visible {
+    opacity: 0.5;
+  }
 }
 
 .product-card__button {
@@ -136,7 +154,7 @@ defineProps<{
 
   &:active {
     background-color: $color-japanese-laurel;
-    transition: background-color 0.1s ease;
+    transition: background-color 0.2s ease;
 
     & > svg {
       stroke: $color-default-white;
