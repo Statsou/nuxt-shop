@@ -5,7 +5,7 @@
       class="product-card__image-button"
       type="button"
       aria-label="Show the full description"
-      @click="openDetails(ProductDetails)"
+      @click="openDetails(ProductDetails, product.id)"
     >
       <NuxtImg
         class="product-card__image"
@@ -23,7 +23,7 @@
 
     <div class="product-card__description">
       <h3>{{ product.title }}</h3>
-      <span>${{ product.price }}</span>
+      <span>${{ discountedPrice.toFixed(2) }}</span>
       <Stars
         class="product-card__stars"
         :rating="product.rating"
@@ -32,10 +32,12 @@
         class="product-card__button"
         type="button"
         aria-label="Add product to cart"
+        @click="addProductInCart"
       >
         <Icon
           name="custom:bag"
           mode="svg"
+          stroke-width="1.5"
         />
       </button>
     </div>
@@ -43,18 +45,30 @@
 </template>
 
 <script setup lang="ts">
-import ProductDetails from './ProductDetails.vue';
-import type { Product } from '~/types/product.ts';
+import ProductDetails from './ProductDetails.vue'
+import type { Product } from '~/types/product.ts'
+import { calculateDiscountedPrice } from '~~/shared/utils/calculate-discounted-price'
 
-defineProps<{
+const props = defineProps<{
   product: Product
 }>()
 
 const modalStore = useModalStore()
+const productsStore = useProductsStore()
+const cartStore = useCartStore()
 const { open } = modalStore
 
-function openDetails(component: Component) {
+const discountedPrice = computed(() => {
+  return calculateDiscountedPrice(props.product.price, props.product.discount)
+})
+
+function openDetails(component: Component, id: number) {
+  productsStore.getCurrentProductsDetails(id)
   open(component)
+}
+
+function addProductInCart() {
+  props.product && cartStore.addItem(props.product, 1)
 }
 </script>
 

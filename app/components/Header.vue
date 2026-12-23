@@ -38,10 +38,11 @@
             <Icon
               name="custom:bag"
               mode="svg"
+              stroke-width="1.5"
             />
-            <span class="header__count">1</span>
+            <span class="header__count" v-if="cart?.length > 0">{{ cart.length }}</span>
             <span class="header__label">Shopping cart:</span>
-            <span class="header__price">$57.00</span>
+            <span class="header__price">${{ totalPrice.toFixed(2) }}</span>
           </button>
         </li>
       </ul>
@@ -68,6 +69,8 @@
 </template>
 
 <script setup lang="ts">
+const cartStore = useCartStore()
+const { cart, totalPrice } = storeToRefs(cartStore)
 const navigation = [
   {
     title: 'Home',
@@ -157,7 +160,7 @@ const navigation = [
   top: 0;
   left: 14px;
 
-  font-size: 10px;
+  font-size: 9px;
   line-height: 1;
   font-weight: 500;
   color: $color-default-white;

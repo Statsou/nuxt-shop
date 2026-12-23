@@ -16,32 +16,32 @@
 </template>
 
 <script setup lang="ts">
-  const props = defineProps<{
-    name?: string,
-    value: string | number | boolean,
-    disabled?: boolean,
-    modelValue: string | number | boolean | null,
-    ariaLabel?: string,
-    unstyled?: boolean
-  }>()
+const props = defineProps<{
+  name?: string,
+  value: string | number | boolean,
+  disabled?: boolean,
+  modelValue: string | number | boolean | null,
+  ariaLabel?: string,
+  unstyled?: boolean
+}>()
 
-  const accessibleLabel = computed(
-    () => props.ariaLabel ?? String(props.value)
-  )
+const accessibleLabel = computed(
+  () => props.ariaLabel ?? String(props.value)
+)
 
-  const emit = defineEmits<{
-    'update:modelValue': [value: string | number | boolean | null]
-  }>()
+const emit = defineEmits<{
+  'update:modelValue': [value: string | number | boolean | null]
+}>()
 
-  function onClick() {
-    let newValue: typeof props.modelValue = null
+function onClick() {
+  let newValue: typeof props.modelValue = null
 
-    if (props.modelValue !== props.value) {
-      newValue = props.value
-    }
-
-    emit('update:modelValue', newValue)
+  if (props.modelValue !== props.value) {
+    newValue = props.value
   }
+
+  emit('update:modelValue', newValue)
+}
 </script>
 
 <style lang="scss" scoped>

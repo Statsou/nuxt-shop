@@ -14,7 +14,15 @@
 </template>
 
 <script setup lang="ts">
-  const {data: products} = await useFetch('/api/products/products')
+// const { data: fetchedProducts } = await useFetch<Product[]>('/api/products', {
+//   default: () => []
+// })
+const productsStore = useProductsStore()
+const { products } = storeToRefs(productsStore)
+
+await callOnce('products', () => productsStore.getProducts())
+
+// productsStore.updateProducts(fetchedProducts.value)
 </script>
 
 <style lang="scss" scoped>

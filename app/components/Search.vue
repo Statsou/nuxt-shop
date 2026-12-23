@@ -24,16 +24,16 @@
 </template>
 
 <script setup lang="ts">
-  defineProps({
-    placeholder: {
-      type: String,
-      default: 'Search'
-    }
-  })
-
-  async function search() {
-    console.log('Поиск')
+defineProps({
+  placeholder: {
+    type: String,
+    default: 'Search'
   }
+})
+
+async function search() {
+  console.log('Поиск')
+}
 </script>
 
 <style lang="scss" scoped>

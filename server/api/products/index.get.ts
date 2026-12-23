@@ -7,6 +7,7 @@ export default defineEventHandler(() => {
   price: product.price,
   rating: product.rating,
   stock: product.stock,
+  discount: product.discount,
   image: product.image
 }))
 

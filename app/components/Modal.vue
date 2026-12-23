@@ -39,119 +39,119 @@
 </template>
 
 <script setup lang="ts">
-  import { focusTrap } from '~/services/focusTrap'
-  import { nextTick } from 'vue'
+import { focusTrap } from '~/services/focusTrap'
+import { nextTick } from 'vue'
 
-  const modalStore = useModalStore()
-  const { isOpen, component } = storeToRefs(modalStore)
-  const { close } = modalStore
+const modalStore = useModalStore()
+const { isOpen, component } = storeToRefs(modalStore)
+const { close } = modalStore
 
-  const modalContent = ref<HTMLElement | null>(null)
+const modalContent = ref<HTMLElement | null>(null)
 
-  watch(isOpen, async (newValue) => {
-    if (newValue) {
-      window.addEventListener('keydown', keydownClose)
+watch(isOpen, async (newValue) => {
+  if (newValue) {
+    window.addEventListener('keydown', keydownClose)
 
-      await nextTick()
+    await nextTick()
 
-      if (isOpen.value && modalContent.value) {
-        setDialogTitle()
-        focusTrap.enable(modalContent.value)
-        lockPageScroll()
-      }
-    } else {
-      window.removeEventListener('keydown', keydownClose)
-      focusTrap.disable()
-      unlockPageScroll()
+    if (isOpen.value && modalContent.value) {
+      setDialogTitle()
+      focusTrap.enable(modalContent.value)
+      lockPageScroll()
     }
-  })
-  function closeModal() {
-    close()
+  } else {
+    window.removeEventListener('keydown', keydownClose)
+    focusTrap.disable()
+    unlockPageScroll()
+  }
+})
+function closeModal() {
+  close()
+}
+
+function keydownClose(e: KeyboardEvent) {
+  if (e.key === 'Escape') {
+    closeModal()
+  }
+}
+
+// Рассчет клика для отработки закрытия
+let mouseDownTarget: EventTarget | null = null
+
+function handleMouseDown(event: MouseEvent) {
+  mouseDownTarget = event.target
+}
+
+function handleMouseUp(event: MouseEvent) {
+  if (
+    mouseDownTarget === event.currentTarget &&
+    event.target === event.currentTarget
+  ) {
+    closeModal()
   }
 
-  function keydownClose(e: KeyboardEvent) {
-    if (e.key === 'Escape') {
-      closeModal()
-    }
+  mouseDownTarget = null
+}
+
+// Расчет отступов для кнопки закрытия относительно компонента
+function updatePadding() {
+  const componentEl = modalContent.value?.querySelector('.modal__body > *')
+
+  if (!componentEl) return
+
+  const styles = getComputedStyle(componentEl)
+
+  modalContent.value?.style.setProperty('--padding-top', styles.paddingTop)
+  modalContent.value?.style.setProperty('--padding-right', styles.paddingRight)
+}
+
+// Определение заголовка для dialog
+const modal = ref<HTMLElement | null>(null)
+
+function setDialogTitle() {
+  const title = modalContent.value?.querySelector('h1, h2, h3')
+
+  if (title) {
+    const id = `modal-title-${crypto.randomUUID()}`
+    title.id = id
+    modal.value?.setAttribute('aria-labelledby', id)
+  } else {
+    console.warn('[Modal] Заголовок h1, h2 или h3 не найден. Используется fallback aria-label.')
+    modal.value?.setAttribute('aria-label', 'Модальное окно')
   }
+}
 
-  // Рассчет клика для отработки закрытия
-  let mouseDownTarget: EventTarget | null = null
+// Блокировка скролла
+function lockPageScroll() {
+  const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
 
-  function handleMouseDown(event: MouseEvent) {
-    mouseDownTarget = event.target
+  document.body.style.paddingRight = `${scrollbarWidth}px`
+  document.body.style.overflow = 'hidden'
+}
+
+function unlockPageScroll() {
+  document.body.style.removeProperty('overflow')
+  document.body.style.removeProperty('padding-right')
+
+  if (!document.body.style.length) {
+    document.body.removeAttribute('style')
   }
+}
 
-  function handleMouseUp(event: MouseEvent) {
-    if (
-      mouseDownTarget === event.currentTarget &&
-      event.target === event.currentTarget
-    ) {
-      closeModal()
-    }
-
-    mouseDownTarget = null
-  }
-
-  // Расчет отступов для кнопки закрытия относительно компонента
-  function updatePadding() {
-    const componentEl = modalContent.value?.querySelector('.modal__body > *')
-
-    if (!componentEl) return
-
-    const styles = getComputedStyle(componentEl)
-
-    modalContent.value?.style.setProperty('--padding-top', styles.paddingTop)
-    modalContent.value?.style.setProperty('--padding-right', styles.paddingRight)
-  }
-
-  // Определение заголовка для dialog
-  const modal = ref<HTMLElement | null>(null)
-
-  function setDialogTitle() {
-    const title = modalContent.value?.querySelector('h1, h2, h3')
-
-    if (title) {
-      const id = `modal-title-${crypto.randomUUID()}`
-      title.id = id
-      modal.value?.setAttribute('aria-labelledby', id)
-    } else {
-      console.warn('[Modal] Заголовок h1, h2 или h3 не найден. Используется fallback aria-label.')
-      modal.value?.setAttribute('aria-label', 'Модальное окно')
-    }
-  }
-
-  // Блокировка скролла
-  function lockPageScroll() {
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-
-    document.body.style.paddingRight = `${scrollbarWidth}px`
-    document.body.style.overflow = 'hidden'
-  }
-
-  function unlockPageScroll() {
-    document.body.style.removeProperty('overflow')
-    document.body.style.removeProperty('padding-right')
-
-    if (!document.body.style.length) {
-      document.body.removeAttribute('style')
-    }
-  }
-
-  // Анимация
-  function beforeEnter(el: Element) {
-    if (!(el instanceof HTMLElement)) return
-    el.style.opacity = '0'
-  }
-  function enter(el: Element) {
-    if (!(el instanceof HTMLElement)) return
-    el.offsetHeight
-    el.style.opacity = '1'
-  }
-  function leave(el: Element) {
-    if (!(el instanceof HTMLElement)) return
-    el.style.opacity = '0'
-  }
+// Анимация
+function beforeEnter(el: Element) {
+  if (!(el instanceof HTMLElement)) return
+  el.style.opacity = '0'
+}
+function enter(el: Element) {
+  if (!(el instanceof HTMLElement)) return
+  el.offsetHeight
+  el.style.opacity = '1'
+}
+function leave(el: Element) {
+  if (!(el instanceof HTMLElement)) return
+  el.style.opacity = '0'
+}
 </script>
 
 <style lang="scss" scoped>

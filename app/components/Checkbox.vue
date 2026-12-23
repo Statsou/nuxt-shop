@@ -16,40 +16,40 @@
 </template>
 
 <script setup lang="ts">
-  const props = defineProps<{
-    name?: string,
-    value: string | number | boolean | object,
-    disabled?: boolean,
-    modelValue: (string | number | boolean | object)[],
-    ariaLabel?: string,
-    unstyled?: boolean
-  }>()
+const props = defineProps<{
+  name?: string,
+  value: string | number | boolean | object,
+  disabled?: boolean,
+  modelValue: (string | number | boolean | object)[],
+  ariaLabel?: string,
+  unstyled?: boolean
+}>()
 
-  const accessibleLabel = computed(
-    () => props.ariaLabel ?? String(props.value)
-  )
+const accessibleLabel = computed(
+  () => props.ariaLabel ?? String(props.value)
+)
 
-  const emit = defineEmits<{
-    'update:modelValue': [value: (string | number | boolean | object)[]]
-  }>()
+const emit = defineEmits<{
+  'update:modelValue': [value: (string | number | boolean | object)[]]
+}>()
 
-  function onChange(event: Event) {
-    const target = event.target
+function onChange(event: Event) {
+  const target = event.target
 
-    if (!(target instanceof HTMLInputElement)) return
+  if (!(target instanceof HTMLInputElement)) return
 
-    let newValue = [...props.modelValue]
+  let newValue = [...props.modelValue]
 
-    if (target.checked) {
-      if (!newValue.includes(props.value)) {
-        newValue.push(props.value)
-      }
-    } else {
-      newValue = newValue.filter(value => value !== props.value)
+  if (target.checked) {
+    if (!newValue.includes(props.value)) {
+      newValue.push(props.value)
     }
-
-    emit('update:modelValue', newValue)
+  } else {
+    newValue = newValue.filter(value => value !== props.value)
   }
+
+  emit('update:modelValue', newValue)
+}
 </script>
 
 <style lang="scss" scoped>

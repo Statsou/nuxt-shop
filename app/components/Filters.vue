@@ -5,8 +5,12 @@
       <div class="filters__wrapper">
         <h3>All Categories</h3>
 
-        <ul class="filters__list">
-          <li class="filters__item" v-for="category in categories" :key="category">
+        <ul class="filters__list" v-if="filterSettings?.categories">
+          <li
+            class="filters__item"
+            v-for="category in filterSettings.categories"
+            :key="category"
+          >
             <Radio
               :name="'category'"
               :value="category"
@@ -21,11 +25,11 @@
       <div class="filters__wrapper">
         <h3>Price</h3>
 
-        <label class="filters__range">
+        <div class="filters__range" v-if="filterSettings?.priceRange">
           <RangeSlider
             class="filters__range-price"
-            :min="1"
-            :max="2000"
+            :min="sliderMin"
+            :max="sliderMax"
             v-model:min-value="minPrice"
             v-model:max-value="maxPrice"
           />
@@ -33,14 +37,14 @@
             Price:
             <span>{{ minPrice }} — {{ maxPrice }}</span>
           </p>
-        </label>
+        </div>
       </div>
 
       <div class="filters__wrapper">
         <h3>Rating</h3>
 
-        <ul class="filters__list">
-          <li class="filters__item" v-for="value in ratings" :key="value">
+        <ul class="filters__list" v-if="filterSettings?.ratings">
+          <li class="filters__item" v-for="value in filterSettings.ratings" :key="value">
             <Checkbox
               :name="value.toString()"
               :value="value"
@@ -48,7 +52,7 @@
               v-model="selectedRating"
             >
               <span>
-                <Stars :rating="value"/>
+                <Stars class="filters__stars" :rating="value"/>
                 {{ value.toFixed(1) }}
                 {{ value < 5 ? '& up' : '' }}
               </span>
@@ -60,9 +64,8 @@
       <div class="filters__wrapper">
         <h3>Popular Tag</h3>
 
-        <ul class="filters__list filters__list--tag">
-          <!-- Обозначить границу - не более 13 шт. Ориентиация по популярности. Что значит популярность - пока хз -->
-          <li class="filters__item filters__item--tag" v-for="tag in tags" :key="tag">
+        <ul class="filters__list filters__list--tag" v-if="filterSettings?.popularTags">
+          <li class="filters__item filters__item--tag" v-for="tag in filterSettings.popularTags" :key="tag">
             <Checkbox
               class="filters__checkbox"
               :name="tag.toString()"
@@ -85,38 +88,38 @@
 </template>
 
 <script setup lang="ts">
-const categories = [
-  'Fresh Fruit',
-  'Vegetables',
-  'Cooking',
-  'Snacks',
-  'Beverages',
-  'Beauty & Health',
-  'Bread & Bakery'
-]
-const ratings = [5, 4, 3, 2, 1]
-const tags = [
-  'healthy',
-  'low fat',
-  'vegetarian',
-  'kid foods',
-  'vitamins',
-  'bread',
-  'meat',
-  'snacks',
-  'tiffin',
-  'launch',
-  'dinner',
-  'breackfast',
-  'fruit'
-]
-
 const selectedCategory = ref<string | null>(null)
 const selectedRating = ref<number[]>([])
 const selectedTags = ref<string[]>([])
 
-const minPrice = ref(50)
-const maxPrice = ref(1500)
+const minPrice = ref(0)
+const maxPrice = ref(0)
+
+const filterStore = useFilterStore()
+const { filterSettings } = storeToRefs(filterStore)
+
+if (!filterSettings.value) await filterStore.getFilterSettings()
+
+const sliderMin = computed(() => {
+  return Math.floor(filterSettings.value?.priceRange.min ?? 0)
+})
+
+const sliderMax = computed(() => {
+  return Math.ceil(filterSettings.value?.priceRange.max ?? 0)
+})
+
+watch(
+  filterSettings,
+  (settings) => {
+    if (!settings) return
+
+    minPrice.value = sliderMin.value
+    maxPrice.value = sliderMax.value
+  },
+  {
+    immediate: true
+  }
+)
 </script>
 
 <style lang="scss" scoped>
@@ -160,6 +163,10 @@ const maxPrice = ref(1500)
     display: flex;
     align-items: center;
   }
+}
+
+.filters__stars {
+  margin: 0 5px 0 0;
 }
 
 .filters__tag {

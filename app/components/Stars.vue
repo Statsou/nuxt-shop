@@ -14,22 +14,22 @@
 </template>
 
 <script setup lang="ts">
-  defineProps<{
-    rating: number
-  }>()
+defineProps<{
+  rating: number
+}>()
 </script>
 
 <style lang="scss" scoped>
 .stars {
   display: flex;
   padding: 0;
-  margin: 0 5px 0 0;
   gap: 3px;
   list-style-type: none;
 }
 
 .stars__item {
   display: flex;
+  align-items: center;
 }
 
 .stars__icon {

@@ -1,10 +1,10 @@
 <template>
-  <article class="product-details">
+  <article class="product-details" v-if="currentProduct">
     <div class="product-details__image-container">
       <NuxtImg
         class="product-details__image"
-        :src="product.image"
-        :alt="product.title"
+        :src="currentProduct.image"
+        :alt="currentProduct.title"
         draggable="false"
         width="556"
         height="556"
@@ -17,64 +17,93 @@
     <div class="product-details__container">
       <div class="product-details__section">
         <div class="product-details__group product-details__group--title">
-          <h3>{{ product.title }}</h3>
+          <h3>{{ currentProduct.title }}</h3>
           <Chip
             class="product-details__chip-stock"
             :class="[
               'product-details__chip-stock',
-              !product.stock && 'product-details__chip-stock--out'
+              !currentProduct.stock && 'product-details__chip-stock--out'
             ]"
-            :tag="product.stock ? 'in stock' : 'Out'"
+            v-if="'stock' in currentProduct"
+            :tag="currentProduct.stock ? 'in stock' : 'Out'"
           />
         </div>
         <div class="product-details__group product-details__group--description-title">
           <Stars
             class="product-details__stars"
-            :rating="product.rating"
+            :rating="currentProduct.rating"
           />
-          <dl>
+          <dl v-if="'sku' in currentProduct">
             <dt>SKU:</dt>
-            <dd>{{ product.sku }}</dd>
+            <dd>{{ currentProduct.sku }}</dd>
           </dl>
         </div>
         <div class="product-details__group">
           <div class="product-details__price">
-            <span>${{ product.price }}</span>
+            <span v-if="currentProduct.discount !== 0">${{ currentProduct.price }}</span>
             <span>${{ discountedPrice }}</span>
           </div>
           <Chip
             class="product-details__chip-discount"
-            :tag="`${product.discount}% off`"
+            v-if="currentProduct.discount !== 0"
+            :tag="`${currentProduct.discount}% off`"
           />
         </div>
       </div>
 
       <div class="product-details__section">
         <div class="product-details__group product-details__group--variant">
-          <span v-if="product.brand">Brand: {{ product.brand }}</span>
+          <div class="product-details__brand" v-if="'brandId' in currentProduct && brand">
+            <span>Brand:</span>
+            <a :href='brand.url' target="_blank" rel="noopener noreferrer">
+              <NuxtImg
+                class="product-details__brand-image"
+                :src="brand.image"
+                :alt="brand.name"
+                draggable="false"
+                width="56"
+                height="56"
+                loading="lazy"
+              />
+            </a>
+          </div>
 
           <div class="product-details__social">
             <span>Share item:</span>
-            <ul class="product-details__list">
+            <ul class="product-details__list" v-if="'socialLinks' in currentProduct">
               <li
                 :class="['product-details__item', link.platform && `product-details__item--${link.platform}`]"
-                v-for="link in product.socialLinks"
+                v-for="link in currentProduct.socialLinks"
                 :key="link.platform"
               >
-                {{ link.url }}
+                <a :href='link.url' target="_blank" rel="noopener noreferrer">
+                  <span class="product-details__social-icon">
+                    <Icon
+                      :name="socialIcons[link.platform]"
+                      mode="svg"
+                    />
+                  </span>
+                </a>
               </li>
             </ul>
           </div>
         </div>
-        <p>
-          {{ product.description }}
+        <p v-if="'description' in currentProduct">
+          {{ currentProduct.description }}
         </p>
       </div>
 
       <div class="product-details__section">
         <div class="product-details__group product-details__group--variant">
           <Counter v-model="quantity"/>
-          <button class="product-details__buy-button button-primary">Add to Cart</button>
+          <button class="product-details__buy-button button-primary" @click="addProductInCart">
+            <span>Add to Cart</span>
+            <Icon
+              name="custom:bag"
+              mode="svg"
+              stroke-width="2.5"
+            />
+          </button>
           <button
             class="product-details__button"
             aria-label="Add favorites products"
@@ -89,15 +118,15 @@
 
       <div class="product-details__section">
         <dl>
-          <div>
+          <div v-if="'category' in currentProduct">
             <dt>Category:</dt>
-            <dd>{{ product.category }}</dd>
+            <dd>{{ currentProduct.category }}</dd>
           </div>
           <div>
             <dt>Tags:</dt>
             <dd>
-              <ul class="product-details__list">
-                <li class="product-details__item" v-for="tag in product.tags" :key="tag">
+              <ul class="product-details__list" v-if="'tags' in currentProduct">
+                <li class="product-details__item" v-for="tag in currentProduct.tags" :key="tag">
                   <span>{{ tag }}</span>
                 </li>
               </ul>
@@ -110,74 +139,59 @@
 </template>
 
 <script setup lang="ts">
-  interface Product {
-    id: number
-    sku: string
-    title: string
-    description: string
-    tags?: string[]
-    socialLinks?: {
-      platform: string
-      url: string
-    }[]
-    brand?: string
-    price: number
-    rating: number
-    stock?: number
-    discount: number
-    image?: string
-    category?: string
-  }
+import type { SocialPlatform } from '~/types/social'
+import type { Brand } from '~/types/brand'
+import { calculateDiscountedPrice } from '~~/shared/utils/calculate-discounted-price'
+import brandsApi from '@/api/brands'
 
-  const quantity = ref(1)
-  const buyButton = ref<HTMLButtonElement | null>(null)
-  const product = ref<Product>({
-    id: 1,
-    sku: '2,51,594',
-    title: 'Chinese Cabbage',
-    description: 'Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nulla nibh diam, blandit vel consequat nec, ultrices et ipsum. Nulla varius magna a consequat pulvinar.',
-    tags: [
-      'Vegetables',
-      'Healthy',
-      'Chinese',
-      'Cabbage',
-      'Green Cabbage'
-    ],
-    socialLinks: [
-      {
-        platform: 'facebook',
-        url: '#'
-      },
-      {
-        platform: 'twiter',
-        url: '#'
-      },
-      {
-        platform: 'pinterest',
-        url: '#'
-      },
-      {
-        platform: 'instagram',
-        url: '#'
-      }
-    ],
-    brand: 'Veget',
-    price: 3.49,
-    rating: 4.72,
-    stock: 24,
-    discount: 50,
-    image: '/images/products-source/product-01.png',
-    category: 'Vegetables'
-  })
-  const discountedPrice = computed(() => {
-    return Math.round(
-      product.value.price * (1 - product.value.discount / 100) * 100
-    ) / 100
-  })
-  onMounted(async () => {
-    await nextTick()
-    buyButton.value?.focus()
-  })
+const quantity = ref(1)
+const buyButton = ref<HTMLButtonElement | null>(null)
+
+const productsStore = useProductsStore()
+const cartStore = useCartStore()
+const { currentProduct } = storeToRefs(productsStore)
+
+const brand = ref<Brand | null>(null)
+
+watch(
+  currentProduct,
+  async (product) => {
+    if (product && 'brandId' in product) {
+      brand.value = await brandsApi.getBrandById(product.brandId)
+    }
+  },
+  {
+    immediate: true
+  }
+)
+
+const discountedPrice = computed(() => {
+  if (!currentProduct.value) return 0
+  return calculateDiscountedPrice(currentProduct.value.price, currentProduct.value.discount)
+})
+
+const socialIcons: Record<SocialPlatform, string> = {
+  facebook: 'custom:facebook',
+  twitter: 'custom:twitter',
+  pinterest: 'custom:pinterest',
+  instagram: 'custom:instagram'
+}
+
+onMounted(async () => {
+  await nextTick()
+  buyButton.value?.focus()
+})
+onUnmounted(() => {
+  productsStore.updateCurrentProductsDetails(null)
+})
+
+function addProductInCart() {
+  if (currentProduct.value) {
+    const product = productsStore.getCurrentProduct(currentProduct?.value?.id)
+
+    product && cartStore.addItem(product, quantity.value)
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -273,11 +287,14 @@
 
   &--variant {
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
   }
 
   &--title {
     margin: 0 0 12px;
+    flex-wrap: wrap;
+    padding-right: 35px;
   }
 
   &--description-title {
@@ -313,6 +330,10 @@
   }
 }
 
+.product-details__stars {
+  margin: 0 30px 0 0;
+}
+
 .product-details__price {
   display: flex;
   align-items: center;
@@ -320,7 +341,7 @@
   gap: 4px;
 
   & > span {
-    &:first-child {
+    &:first-child:not(:last-child) {
       font-size: 20px;
       line-height: 1;
       color: $color-tungled-web;
@@ -363,7 +384,66 @@
   color: $color-eerie-black;
 
   display: flex;
+  align-items: center;
   gap: 10px;
+}
+
+.product-details__social-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 40px;
+  min-height: 40px;
+
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  & > svg {
+    &:deep(path) {
+      fill: $color-thunder;
+      transition: fill 0.2s ease;
+    }
+  }
+
+  @include hover-focus {
+    background-color: $color-bubble-green;
+
+    & > svg {
+      &:deep(path) {
+        fill: $color-default-white;
+      }
+    }
+  }
+
+  &:active {
+    background-color: $color-japanese-laurel;
+
+    & > svg {
+      &:deep(path) {
+        fill: $color-default-white;
+      }
+    }
+  }
+}
+
+.product-details__brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  & > a {
+    display: flex;
+    cursor: pointer;
+  }
+}
+
+.product-details__brand-image {
+  width: 2.92vw;
+  height: 100%;
 }
 
 .product-details__list {
@@ -380,15 +460,65 @@
 }
 
 .product-details__buy-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
+  padding: 19px;
+
+  border-radius: 30px;
+  gap: 16px;
+
+  & > svg {
+    stroke: $color-default-white;
+    width: 15px;
+    height: 15px;
+    transition: stroke 0.2s ease;
+  }
 }
 
 .product-details__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  min-width: 52px;
+  padding: 0;
+
+
+  background-color: rgba($color-lush-plains, 0.1);
+  border: none;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+
   & > svg {
-    stroke: $color-eerie-black;
-    grid-row: span 2;
-    width: 25px;
-    height: 25px;
+    position: relative;
+    top: 1px;
+    left: 1px;
+
+    stroke: $color-japanese-laurel;
+    width: 23px;
+    height: 19px;
+  }
+
+  &:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @include hover-focus-button {
+    background-color: rgba($color-lush-plains, 0.2);
+  }
+
+  &:active {
+    background-color: rgba($color-lush-plains, 0.3);
+  }
+
+  &:disabled {
+    background-color: rgba($color-lush-plains, 0.05);
+
+    & > svg {
+      stroke: rgba($color-japanese-laurel, 0.4);
+    }
   }
 }
 </style>

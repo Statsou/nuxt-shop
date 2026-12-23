@@ -3,13 +3,13 @@
 </template>
 
 <script setup lang="ts">
-  const {
-    tag,
-    selected = false
-  } = defineProps<{
-    tag: string,
-    selected?: boolean
-  }>()
+const {
+  tag,
+  selected = false
+} = defineProps<{
+  tag: string,
+  selected?: boolean
+}>()
 </script>
 
 <style lang="scss" scoped>

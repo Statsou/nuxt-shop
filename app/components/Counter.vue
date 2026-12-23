@@ -10,9 +10,11 @@
       class="counter__value"
       v-model.number="model"
       aria-label="Значение"
+      name="counter"
       type="number"
-      min="MIN_VALUE"
-      max="MAX_VALUE"
+      :id="id"
+      :min="MIN_VALUE"
+      :max="MAX_VALUE"
       step="1"
       @update:model-value="handleInput"
     />
@@ -30,6 +32,7 @@ const model = defineModel<number>({ default: 1 })
 
 const MIN_VALUE = 1
 const MAX_VALUE = 9999
+const id = useId()
 
 function increment() {
   model.value = Math.min(MAX_VALUE, model.value + 1)
